@@ -58,10 +58,6 @@ class Network():
 
 
 
-class Neuron():
-    def __init__(self):
-        pass
-
 
 def train_test_split(df):
     train=random.sample(range(len(df)),int(0.8*len(df)))
