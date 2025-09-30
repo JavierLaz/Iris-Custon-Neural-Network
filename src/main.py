@@ -13,13 +13,15 @@ data=pd.read_csv("data/cleaned_iris.csv")
 class Network():
     def __init__(self,alpha,inputData:int,outputData:int,*hiddenLayers:int):
         """
-        Gather the information about the structure of the neural network:
+        Gather the information about the structure of the neural network depending on :
             -Size of the input
             -Size of the Output
             -Size of the hidden layers
 
-        """
+        It creates the Weight matrices and the biases.
 
+        """
+        
         try:
             self.alpha=alpha
             self.hiddenLayers=hiddenLayers
@@ -44,7 +46,7 @@ class Network():
         except:
             raise ValueError("Can not initialize the Network")
 
-       
+        
 
 #TODO: Differentiate whether the 
     def forwardPropagation(self,data,level=0,first=1):
@@ -80,6 +82,9 @@ class Network():
         y=self.predict(x)
         return 0.5*np.dot((sol-y),(sol-y)) 
     
+    def calculateFloat(self,x,sol):
+        y=self.forwardPropagation(x)
+        return 0.5*np.dot((sol-y),(sol-y)) 
 
     def backpropagation(self,out,sol):
         deriv_weights=[[] for _ in self.weight_matrices] #List of the matrix deriv_weightsatives,
@@ -173,7 +178,7 @@ class Network():
 
                 
                 
-                records.append(self.calculateError(data[3],sol[3]))
+                records.append(er)
        
             self.iterate(data,sol)
           
@@ -214,7 +219,36 @@ class Network():
             
 
         return confusion_matrix
+    @staticmethod
+    def test2(train_data, train_sol, test_data, test_sol):
+        fig, ax = plt.subplots(2, 5, figsize=(20, 8))  # fix order and add figure size
+        records = []
+        tests = []
 
+        for i in range(5):  # indices 0 to 4
+            records.append([])
+            tests.append([])
+            alpha = (i+1)/50.0
+            NN = Network(alpha, 4, 2, 5)
+            record = NN.train(train_data, train_sol)
+            records[i] = record  
+            for j in range(len(test_data)):
+                tests[i].append(NN.calculateFloat(test_data[j], test_sol[j]))
+
+        for ind, k in enumerate(records):
+            x = list(range(len(k)))
+            x2 = list(range(len(tests[ind])))
+            ax[0, ind].plot(x, k)
+            ax[0, ind].set_title(f'Train {ind+1} with {alpha}')
+            ax[1, ind].plot(x2, tests[ind])
+            ax[1, ind].set_title(f'Test {ind+1}')
+
+        plt.tight_layout()
+        plt.show()
+
+
+
+        
 
 
 def trainTestSplit(df):
@@ -252,42 +286,12 @@ def create_train_test(data):
 train_data,train_sol,test_data,test_sol=create_train_test(data)
 
 if __name__=="__main__":
-    NN=Network(0.05,4,2)
+    NN=Network(0.05,4,2,5)
     #print(NN.weight_matrices)
-    NN.train(train_data,train_sol)
-   
-    print(NN.test(test_data,test_sol))
-
+    #Network.test2(train_data,train_sol,test_data,test_sol)
+  
+    #plt.show()
     
 
 
-  #NN.train(train_data,train_sol)
-  #print(NN.forwardPropagation([0.4444444,0.5,0.6440678,0.708333333]))
-  #records=NN.test(test_data,test_sol)
-  #plt.figure(figsize=(10, 5))
-  ##records = NN.test(test_data, test_sol)
-  #x = list(range(len(records)))
-  #plt.figure(figsize=(10, 5))
-  #plt.plot(x, records, marker='o', linestyle='-', color='teal')
-  #plt.xlabel("Epochs")
-  #plt.ylabel("Loss")
-  #plt.title("Training Progress")
-  #plt.grid(True)
-  #plt.tight_layout()
-  #plt.show()
-  ##print(len(train_data))
-
-
-  ##print(train_data[1])
-
-
-  ##for i in range(len(train_data)):
-  ##    print(NN.forwardPropagation(train_data[i],0,0),train_sol[i])
-
-
-
-
-
-
-
-
+  
