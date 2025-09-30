@@ -289,7 +289,9 @@ if __name__=="__main__":
     NN=Network(0.05,4,2,5)
     #print(NN.weight_matrices)
     #Network.test2(train_data,train_sol,test_data,test_sol)
-  
+    NN.train(train_data,train_sol)
+    print(NN.weight_matrices)
+    print(NN.bias)
     #plt.show()
     
 
